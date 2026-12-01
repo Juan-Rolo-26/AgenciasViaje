@@ -1145,6 +1145,8 @@ export default function Home() {
                         className="offer-image-main"
                         src={resolveAssetUrl(destino.imagenPortada || fallbackDeal)}
                         alt={destino.nombre}
+                        loading="lazy"
+                        decoding="async"
                       />
                       {galeriaImages.length ? (
                         <div className="offer-image-stack">
@@ -1153,6 +1155,8 @@ export default function Home() {
                               key={`${destino.id}-home-${imageIndex}`}
                               src={resolveAssetUrl(image)}
                               alt={`${destino.nombre} ${imageIndex + 2}`}
+                              loading="lazy"
+                              decoding="async"
                             />
                           ))}
                         </div>
@@ -1239,6 +1243,8 @@ export default function Home() {
                       <img
                         src={offerImage}
                         alt={oferta.titulo}
+                        loading="lazy"
+                        decoding="async"
                       />
                     </div>
                     <div className="salidas-card-body">
@@ -1323,6 +1329,8 @@ export default function Home() {
                         className="offer-image-main"
                         src={resolveAssetUrl(coverImage)}
                         alt={crucero.nombre}
+                        loading="lazy"
+                        decoding="async"
                       />
                       {extraImages.length ? (
                         <div className="offer-image-stack">
@@ -1331,6 +1339,8 @@ export default function Home() {
                               key={`${crucero.id}-home-${imageIndex}`}
                               src={resolveAssetUrl(image)}
                               alt={`${crucero.nombre} ${imageIndex + 2}`}
+                              loading="lazy"
+                              decoding="async"
                             />
                           ))}
                         </div>
@@ -1423,6 +1433,8 @@ export default function Home() {
                         className="offer-image-main"
                         src={resolveAssetUrl(coverImage)}
                         alt={actividad.nombre}
+                        loading="lazy"
+                        decoding="async"
                       />
                       {extraImages.length ? (
                         <div className="offer-image-stack">
@@ -1431,6 +1443,8 @@ export default function Home() {
                               key={`${actividad.id}-home-${imageIndex}`}
                               src={resolveAssetUrl(image)}
                               alt={`${actividad.nombre} ${imageIndex + 2}`}
+                              loading="lazy"
+                              decoding="async"
                             />
                           ))}
                         </div>
@@ -1507,6 +1521,8 @@ export default function Home() {
                     className="continent-image"
                     src={continent.image}
                     alt={continent.alt}
+                    loading="lazy"
+                    decoding="async"
                   />
                   <span className="continent-badge">
                     {count > 0 ? `${count} Destinos` : "Explorar"}

@@ -2,6 +2,8 @@ import { Link } from "react-router-dom";
 import fallbackDeal from "../assets/inicio.jpg";
 import "../assets/cruceros-redesign.css";
 import { useCruceros } from "../hooks/useTravelData.js";
+import LazyBg from "../components/LazyBg.jsx";
+import { resolveAssetUrl } from "../utils/assetUrl.js";
 import { getCardPriceDisplay } from "../utils/formatters.js";
 
 export default function Cruceros() {
@@ -45,14 +47,10 @@ export default function Cruceros() {
                   style={{ "--delay": `${index * 70}ms` }}
                   to={`/cruceros/${cruceroSlug}`}
                 >
-                  <div
+                  <LazyBg
                     className="tile-image"
-                    style={{
-                      backgroundImage: crucero.imagenPortada
-                        ? `url("${crucero.imagenPortada}")`
-                        : `url("${fallbackDeal}")`
-                    }}
-                  ></div>
+                    imageUrl={resolveAssetUrl(crucero.imagenPortada || fallbackDeal)}
+                  />
                   <div className="tile-content">
                     <h4>{crucero.nombre}</h4>
                     <span className="destination-meta">

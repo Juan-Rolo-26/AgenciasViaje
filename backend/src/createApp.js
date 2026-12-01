@@ -48,14 +48,14 @@ app.use(`${API_PREFIX}/admin`, adminRoutes);
 const frontendDist = path.resolve(__dirname, "..", "public");
 app.use(
   express.static(frontendDist, {
-    maxAge: "1d",
+    maxAge: "30d",
     setHeaders(res, filePath) {
       if (filePath.endsWith(".html")) {
         res.setHeader("Cache-Control", "no-cache");
       } else {
         res.setHeader(
           "Cache-Control",
-          "public, max-age=86400, immutable"
+          "public, max-age=2592000, immutable"
         );
       }
     }

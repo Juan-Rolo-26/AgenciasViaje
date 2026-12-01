@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import fallbackDeal from "../assets/inicio.jpg";
 import { useDestinos } from "../hooks/useTravelData.js";
+import LazyBg from "../components/LazyBg.jsx";
 import { resolveAssetUrl } from "../utils/assetUrl.js";
 import { getCardPriceDisplay } from "../utils/formatters.js";
 import {
@@ -357,14 +358,10 @@ export default function Destinos({ lockedPais = "", heroOverrides = {} } = {}) {
                       style={{ "--delay": `${index * 70}ms` }}
                       to={`/destinos/${destinoSlug}`}
                     >
-                      <div
+                      <LazyBg
                         className="tile-image"
-                        style={{
-                          backgroundImage: destino.imagenPortada
-                            ? `url("${resolveAssetUrl(destino.imagenPortada)}")`
-                            : `url("${resolveAssetUrl(fallbackDeal)}")`
-                        }}
-                      ></div>
+                        imageUrl={resolveAssetUrl(destino.imagenPortada || fallbackDeal)}
+                      />
                       <div className="tile-content">
                         <h4>{destino.nombre}</h4>
                         <span className="destination-meta">

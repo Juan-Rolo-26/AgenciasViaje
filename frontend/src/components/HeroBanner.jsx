@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { apiRequest } from "../api/api.js";
+import { resolveAssetUrl } from "../utils/assetUrl.js";
 
 const INTERVAL = 6000;
 
@@ -11,8 +13,7 @@ export default function HeroBanner() {
   const timerRef = useRef(null);
 
   useEffect(() => {
-    fetch("/api/banners")
-      .then((r) => r.json())
+    apiRequest("/api/banners")
       .then((data) => {
         if (Array.isArray(data) && data.length > 0) setBanners(data);
       })
@@ -52,7 +53,6 @@ export default function HeroBanner() {
       <div className={`hero-banner-slide${fading ? " hero-banner-fade" : ""}`}>
         <div
           className={`hero-banner-link${banner.linkUrl ? " hero-banner-link--clickable" : ""}`}
-          style={banner.alturaPx ? { height: banner.alturaPx } : undefined}
           onClick={banner.linkUrl ? () => {
             if (banner.linkUrl.startsWith("/")) {
               navigate(banner.linkUrl);
@@ -62,9 +62,11 @@ export default function HeroBanner() {
           } : undefined}
         >
           <img
-            src={banner.imagen}
+            src={resolveAssetUrl(banner.imagen)}
             alt={banner.titulo || "Banner"}
             className="hero-banner-img"
+            decoding="async"
+            fetchPriority="high"
           />
           {(banner.titulo || banner.subtitulo) && (
             <div

@@ -2,6 +2,8 @@ import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import fallbackDeal from "../assets/inicio.jpg";
 import { useActividades } from "../hooks/useTravelData.js";
+import LazyBg from "../components/LazyBg.jsx";
+import { resolveAssetUrl } from "../utils/assetUrl.js";
 import { isArgentinaDestination } from "../utils/destinationGeo.js";
 import { getCardPriceDisplay } from "../utils/formatters.js";
 
@@ -84,14 +86,10 @@ export default function Excursiones({
                   style={{ "--delay": `${index * 70}ms` }}
                   to={`/excursiones/${actividadSlug}`}
                 >
-                  <div
+                  <LazyBg
                     className="tile-image"
-                    style={{
-                      backgroundImage: actividad.imagenPortada
-                        ? `url("${actividad.imagenPortada}")`
-                        : `url("${fallbackDeal}")`
-                    }}
-                  ></div>
+                    imageUrl={resolveAssetUrl(actividad.imagenPortada || fallbackDeal)}
+                  />
                   <div className="tile-content">
                     <h4>{actividad.nombre}</h4>
                     <span className="destination-meta">

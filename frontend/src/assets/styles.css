@@ -9730,10 +9730,9 @@ html {
 /* ── HERO BANNER STRIP ── */
 .hero-banner-strip {
   position: relative;
-  width: 100vw;
+  width: calc(100% + var(--page-gutter) * 2);
   margin-left: calc(var(--page-gutter) * -1);
   margin-right: calc(var(--page-gutter) * -1);
-  margin-top: -80px; /* cancela el gap:80px del flex de main */
   overflow: hidden;
   background: #111;
   line-height: 0;
@@ -9753,6 +9752,7 @@ html {
   position: relative;
   text-decoration: none;
   width: 100%;
+  height: 300px;
   overflow: hidden;
 }
 
@@ -9862,8 +9862,8 @@ html {
 .hero-banner-arrow-next { right: 16px; }
 
 @media (max-width: 640px) {
-  .hero-banner-img {
-    max-height: 180px;
+  .hero-banner-link {
+    height: 180px;
   }
 
   .hero-banner-arrow {

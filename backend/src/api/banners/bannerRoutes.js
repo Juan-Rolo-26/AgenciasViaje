@@ -1,12 +1,11 @@
 const express = require("express");
 const prisma = require("../../lib/prisma");
-const { createResponseCache } = require("../../middleware/responseCache");
 
 const router = express.Router();
-const cache = createResponseCache();
 
-router.get("/", cache, async (_req, res, next) => {
+router.get("/", async (_req, res, next) => {
   try {
+    res.set("Cache-Control", "no-store");
     const list = await prisma.banner.findMany({
       where: { activo: true },
       orderBy: [{ orden: "asc" }, { creadoEn: "asc" }],

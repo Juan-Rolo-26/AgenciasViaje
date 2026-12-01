@@ -7,15 +7,6 @@ const EMPTY = {
     colorTexto: "#ffffff", alturaPx: 300, activo: true, orden: 0,
 };
 
-const ALTURAS = [
-    { label: "Pequeño — 180px", value: 180 },
-    { label: "Mediano — 260px", value: 260 },
-    { label: "Estándar — 300px", value: 300 },
-    { label: "Grande — 380px", value: 380 },
-    { label: "Extra grande — 460px", value: 460 },
-    { label: "Hero completo — 560px", value: 560 },
-];
-
 export default function BannersView() {
     const { apiFetch, token, showToast } = useAdmin();
     const [list, setList] = useState([]);
@@ -100,7 +91,7 @@ export default function BannersView() {
         if (!form.imagen) { showToast("error", "La imagen es requerida"); return; }
         setSaving(true);
         try {
-            const body = { ...form, orden: Number(form.orden), alturaPx: Number(form.alturaPx) };
+            const body = { ...form, orden: Number(form.orden), alturaPx: 300 };
             if (editId) {
                 await apiFetch(`/api/admin/banners/${editId}`, { method: "PUT", body });
             } else {
@@ -301,23 +292,6 @@ export default function BannersView() {
                     <div className="bv-section bv-section--last">
                         <p className="bv-section-label">Configuración</p>
                         <div className="bv-config-row">
-                            <div className="field" style={{ flex: 1 }}>
-                                <label>Alto del banner</label>
-                                <div className="bv-altura-row">
-                                    {ALTURAS.map(a => (
-                                        <button
-                                            key={a.value}
-                                            type="button"
-                                            className={`bv-altura-btn${form.alturaPx === a.value ? " active" : ""}`}
-                                            onClick={() => set("alturaPx", a.value)}
-                                        >
-                                            {a.label}
-                                        </button>
-                                    ))}
-                                </div>
-                            </div>
-                        </div>
-                        <div className="bv-config-row" style={{ marginTop: 14 }}>
                             <div className="field" style={{ flex: 1 }}>
                                 <label>Color del texto</label>
                                 <div className="bv-color-wrap">

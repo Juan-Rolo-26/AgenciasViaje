@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import fallbackDeal from "../assets/inicio.jpg";
 import { useOfertas } from "../hooks/useTravelData.js";
+import LazyBg from "../components/LazyBg.jsx";
 import { getCardPriceDisplay } from "../utils/formatters.js";
 import { getOfferImages } from "../utils/offerImages.js";
 import { resolveAssetUrl } from "../utils/assetUrl.js";
@@ -508,12 +509,10 @@ export default function Ofertas() {
                       key={oferta.id}
                       to={targetDestino ? `/destinos/${targetDestino.slug}?oferta=${ofertaSlug}` : `/ofertas/${ofertaSlug}`}
                     >
-                      <div
+                      <LazyBg
                         className="tile-image"
-                        style={{
-                          backgroundImage: `url("${offerImage}")`
-                        }}
-                      ></div>
+                        imageUrl={offerImage}
+                      />
                       <div className="tile-content">
                         <span className="destination-meta">
                           {targetDestino?.paisRegion || targetDestino?.nombre || "Salida grupal"}
