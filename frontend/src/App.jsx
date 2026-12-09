@@ -1,4 +1,6 @@
-import { Route, Routes } from "react-router-dom";
+import { useEffect, useRef } from "react";
+import { Route, Routes, useLocation } from "react-router-dom";
+import { API_BASE_URL } from "./api/api.js";
 import MainLayout from "./layouts/MainLayout.jsx";
 import ScrollToTop from "./components/ScrollToTop.jsx";
 import Asistencia from "./pages/Asistencia.jsx";
@@ -24,7 +26,45 @@ import "./assets/premium-cards.css";
 
 const MAINTENANCE_MODE = false;
 
+function getVisitorId() {
+  try {
+    let id = localStorage.getItem("topo_visitor_id");
+    if (!id) {
+      id =
+        typeof crypto !== "undefined" && crypto.randomUUID
+          ? crypto.randomUUID()
+          : `v_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+      localStorage.setItem("topo_visitor_id", id);
+    }
+    return id;
+  } catch {
+    return "anon";
+  }
+}
+
 export default function App() {
+  const location = useLocation();
+  const lastTrackedRef = useRef("");
+
+  useEffect(() => {
+    const path = `${location.pathname}${location.search || ""}`;
+    if (path.startsWith("/admin")) return;
+    if (lastTrackedRef.current === path) return;
+    lastTrackedRef.current = path;
+    const base = API_BASE_URL || "";
+    fetch(`${base}/api/analytics/visit`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      keepalive: true,
+      body: JSON.stringify({
+        visitorId: getVisitorId(),
+        path: location.pathname || "/",
+        title: document.title || "",
+        referrer: document.referrer || "",
+      }),
+    }).catch(() => {});
+  }, [location.pathname, location.search]);
+
   if (MAINTENANCE_MODE) {
     return <WebEnDesarrollo />;
   }

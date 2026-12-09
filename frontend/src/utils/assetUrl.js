@@ -20,7 +20,11 @@ export function resolveAssetUrl(path) {
   }
 
   if (path.startsWith("/")) {
-    return `${baseUrl}${path}`;
+    const resolved = `${baseUrl}${path}`;
+    const revision = import.meta.env.VITE_ASSET_VERSION;
+    return revision && path.startsWith("/assets/")
+      ? `${resolved}${path.includes("?") ? "&" : "?"}v=${encodeURIComponent(revision)}`
+      : resolved;
   }
 
   return path;
